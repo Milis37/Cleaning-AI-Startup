@@ -1,0 +1,5 @@
+Photos are from Unsplash, identified by their original file names. Unsplash licence: https://unsplash.com/license
+room.webp, room-wide.webp: Fred Kleber, https://unsplash.com/photos/gTbaxaVLvsg
+flat.webp: Jon-Nathon Stebbe, https://unsplash.com/photos/paydk0JcIOQ
+
+Team photos: add emilis.jpg and gabrielius.jpg to this folder (portrait format). They appear on the About page by themselves.
