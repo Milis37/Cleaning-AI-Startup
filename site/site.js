@@ -1,5 +1,5 @@
-// When you have a working inbox, write it between the quotes. It then appears on every page.
-const EMAIL = '';
+// Contact address shown on every page. Temporary: change it here once the company has its own inbox.
+const EMAIL = 'emilis.eriksonas@gmail.com';
 
 const $ = (id) => document.getElementById(id);
 if (EMAIL) document.querySelectorAll('[data-email]').forEach((el) => {
