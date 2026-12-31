@@ -4,7 +4,7 @@ Website for landlords and students to register, with a free Supabase database be
 
 | Path | What it is |
 |---|---|
-| `site/` | The website. Netlify publishes only this folder. |
+| `site/` | The website. `nuomotojams.html` and `studentams.html` hold the two sign-up forms. Netlify publishes only this folder. |
 | `netlify/functions/register.mjs` | Checks a registration and saves it |
 | `netlify/functions/upkeep.mjs` | Runs every 4 hours: deletes people we are not working with after 12 months |
 | `supabase/migrations/` | Creates the `landlords` and `students` tables |
@@ -16,7 +16,7 @@ Website for landlords and students to register, with a free Supabase database be
 3. **Keys.** In Netlify, add two environment variables, then deploy again:
    - `SUPABASE_URL`: the project URL, like `https://abc.supabase.co`
    - `SUPABASE_SECRET_KEY`: the key that starts with `sb_secret_`, from Supabase **Settings > API Keys**. Never put it in this repository, which is public.
-4. **Fallback.** In Netlify, turn on form detection under **Forms**, and an email notification for the form `registracija`. You then get an email only when the database could not be reached.
+4. **Emails.** In Netlify, turn on form detection under **Forms**, then add an email notification for **any form**. You then get an email for each new registration (form `pranesimas`, without personal details), and the full entry only when the database could not be reached (forms `nuomotojai` and `studentai`).
 5. **Check.** Register on the live site, then look in Supabase **Table Editor**.
 
 ## Everyday use

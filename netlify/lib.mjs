@@ -13,7 +13,7 @@ export function toRow(data) {
     phone: phone || null,
     language: data.get('kalba') === 'en' ? 'en' : 'lt',
   };
-  if (!person.name || !/^[^\s@]+@[^\s@]+$/.test(person.email) || phone.length > 30) return null;
+  if (!person.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(person.email) || phone.length > 30) return null;
 
   if (data.get('role') === 'nuomotojas') {
     const row = { ...person, area: text(data, 'rajonas', 80), flats: data.get('butai') };
@@ -28,7 +28,7 @@ export function toRow(data) {
       weekdays: times.includes('darbo dienomis'),
       weekends: times.includes('savaitgaliais'),
     };
-    return row.university && row.study_field ? { table: 'students', row } : null;
+    return row.university && row.study_field && (row.weekdays || row.weekends) ? { table: 'students', row } : null;
   }
   return null;
 }

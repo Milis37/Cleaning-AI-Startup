@@ -4,9 +4,10 @@ import register from '../netlify/functions/register.mjs';
 import upkeep from '../netlify/functions/upkeep.mjs';
 
 process.env.SUPABASE_URL = 'https://example.supabase.co/';
+process.env.URL = 'https://site.test';
 process.env.SUPABASE_SECRET_KEY = 'test-key';
 let calls; let reply;
-beforeEach(() => { calls = []; reply = () => new Response(null, { status: 201 }); });
+beforeEach(() => { calls = []; reply = () => Response.json([{ id: 1 }], { status: 201 }); });
 globalThis.fetch = async (url, options) => { calls.push({ url, ...options }); return reply(); };
 console.error = () => {};
 
@@ -27,9 +28,10 @@ test('a student is saved in the students table', async () => {
 });
 
 test('wrong entries and bots never reach the database', async () => {
-  for (const bad of [{ vardas: '' }, { 'el-pastas': 'nope' }, { rajonas: '' }, { butai: '99' }, { role: 'admin' }, { vardas: 'x'.repeat(81) }]) {
+  for (const bad of [{ vardas: '' }, { 'el-pastas': 'nope' }, { 'el-pastas': 'a@b' }, { rajonas: '' }, { butai: '99' }, { role: 'admin' }, { vardas: 'x'.repeat(81) }]) {
     assert.equal(await send({ ...landlord, ...bad }), 400);
   }
+  assert.equal(await send({ ...student, laikas: '' }), 400);
   assert.equal(await send({ ...landlord, 'website-url': 'http://spam.example' }), 200);
   assert.equal(calls.length, 0);
 });
@@ -39,6 +41,22 @@ test('a database problem is reported, so the website can use its fallback', asyn
   assert.equal(await send(landlord), 503);
   reply = () => { throw new Error('network'); };
   assert.equal(await send(landlord), 503);
+});
+
+test('founders get an alert without personal details, once per person', async () => {
+  await send(landlord);
+  assert.equal(calls[1].url, 'https://site.test');
+  assert.match(calls[1].body, /form-name=pranesimas/);
+  assert.doesNotMatch(calls[1].body, /Ona|example/i);
+  calls = []; reply = () => Response.json([]);
+  await send(landlord);
+  assert.equal(calls.length, 1);
+});
+
+test('a failed alert does not fail the registration', async () => {
+  let n = 0;
+  reply = () => { if (n++) throw new Error('forms down'); return Response.json([{ id: 1 }]); };
+  assert.equal(await send(student), 200);
 });
 
 test('upkeep deletes only old entries of people we are not working with', async () => {

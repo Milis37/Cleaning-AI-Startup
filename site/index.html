@@ -4,92 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paruošta. Trumpalaikės nuomos butų valymas Vilniuje</title>
-<meta name="description" content="Studentai sutvarko trumpalaikės nuomos butus Vilniuje tarp svečių išvykimo ir atvykimo.">
+<meta name="description" content="Studentai sutvarko trumpalaikės nuomos butus Vilniuje tarp svečių išvykimo ir atvykimo." data-content-en="Students clean short-term rental flats in Vilnius between one guest leaving and the next arriving.">
 <meta property="og:title" content="Paruošta. Trumpalaikės nuomos butų valymas Vilniuje"><meta property="og:description" content="Studentai sutvarko trumpalaikės nuomos butus Vilniuje tarp svečių išvykimo ir atvykimo."><meta property="og:type" content="website"><meta property="og:locale" content="lt_LT">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
-<header><a class="logo" href="index.html">Paruošta</a><div class="lang"><button type="button" data-lang="lt" lang="lt">Lietuvių</button><button type="button" data-lang="en" lang="en">English</button></div></header>
+<header><a class="logo" href="index.html">Paruošta</a><nav><a href="nuomotojams.html" data-en="For landlords">Nuomotojams</a><a href="studentams.html" data-en="For students">Studentams</a><a href="apie.html" data-en="About us">Apie mus</a></nav><div class="lang"><button type="button" data-lang="lt" lang="lt">Lietuvių</button><button type="button" data-lang="en" lang="en">English</button></div></header>
 <main>
 <section class="top">
-  <picture><source media="(max-width: 820px)" srcset="img/room-wide.webp" width="1200" height="597"><img src="img/room.webp" width="1600" height="1600" alt="Paruoštas butas: užklotos lovos ir švarūs rankšluosčiai" fetchpriority="high"></picture>
   <div class="panel"><div class="inner">
-    <h1 data-en="Flat cleaning between guests in Vilnius">Butų valymas tarp svečių Vilniuje</h1>
-    <p class="lead" data-en="Students clean short-term rental flats. We check their ID and studies before their first job.">Trumpalaikės nuomos butus tvarko studentai. Jų tapatybę ir studijas patikriname prieš pirmą darbą.</p>
-    <form id="form" name="registracija" method="POST" data-netlify="true" netlify-honeypot="website-url" novalidate>
-  <input type="hidden" name="form-name" value="registracija"><input type="hidden" name="kalba" id="language" value="lt"><input type="hidden" name="role" id="role">
-  <p class="trap" aria-hidden="true"><label>Website <input name="website-url" tabindex="-1" autocomplete="off"></label></p>
-
-  <div class="step" data-step="1">
-    <p class="intro" data-en="We are taking on a few people at a time. Register and we will write when it is your turn.">Kol kas priimame po kelis žmones. Užsiregistruokite, ir parašysime, kai ateis jūsų eilė.</p>
-    <button type="button" class="btn" data-role="nuomotojas" data-en="I rent out a flat">Nuomoju butą</button>
-    <button type="button" class="btn second" data-role="studentas" data-en="I study in Vilnius">Studijuoju Vilniuje</button>
-  </div>
-
-  <div class="step" data-step="2" hidden>
-    <h2 tabindex="-1" data-en="How can we reach you?">Kaip su jumis susisiekti?</h2>
-    <label class="field"><span class="label"><span data-en="Name">Vardas</span></span><input name="vardas" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="80" required></label>
-    <label class="field"><span class="label"><span data-en="Email">El. paštas</span></span><input name="el-pastas" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="150" required></label>
-    <label class="field"><span class="label"><span data-en="Phone">Telefonas</span><small data-en="optional">nebūtina</small></span><input name="telefonas" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="30"></label>
-    <button type="button" class="btn" data-next data-en="Continue">Toliau</button>
-    <button type="button" class="back" data-back data-en="Back">Atgal</button>
-  </div>
-
-  <div class="step" data-step="3" data-for="nuomotojas" hidden>
-    <h2 tabindex="-1" data-en="About your flat">Apie jūsų butą</h2>
-    <label class="field"><span class="label"><span data-en="Area of Vilnius">Vilniaus rajonas</span></span><input name="rajonas" list="areas" autocapitalize="words" enterkeyhint="done" maxlength="80" required></label>
-    <datalist id="areas"><option value="Senamiestis"></option><option value="Naujamiestis"></option><option value="Žvėrynas"></option><option value="Užupis"></option><option value="Šnipiškės"></option><option value="Žirmūnai"></option><option value="Antakalnis"></option><option value="Šeškinė"></option><option value="Fabijoniškės"></option><option value="Pašilaičiai"></option><option value="Lazdynai"></option><option value="Vilkpėdė"></option><option value="Naujininkai"></option><option value="Rasos"></option></datalist>
-    <fieldset><legend data-en="How many flats do you rent out?">Kiek butų nuomojate?</legend><div class="choices three"><label><input type="radio" name="butai" value="1" checked><span>1</span></label><label><input type="radio" name="butai" value="2-5"><span>2–5</span></label><label><input type="radio" name="butai" value="6+"><span>6+</span></label></div></fieldset>
-    <button class="btn" data-en="Register">Registruotis</button>
-    <p class="error" role="alert" hidden data-en="We could not send this. Check your connection and try again, or call +370 683 74629.">Nepavyko išsiųsti. Patikrinkite interneto ryšį ir bandykite dar kartą arba paskambinkite +370 683 74629.</p>
-    <button type="button" class="back" data-back data-en="Back">Atgal</button>
-  </div>
-
-  <div class="step" data-step="3" data-for="studentas" hidden>
-    <h2 tabindex="-1" data-en="About your studies">Apie jūsų studijas</h2>
-    <label class="field"><span class="label"><span data-en="University or college">Universitetas ar kolegija</span></span><input name="universitetas" list="unis" enterkeyhint="next" maxlength="120" required></label>
-    <datalist id="unis"><option value="Vilniaus universitetas"></option><option value="Vilnius Tech"></option><option value="Mykolo Romerio universitetas"></option><option value="ISM"></option><option value="Vilniaus dailės akademija"></option><option value="Lietuvos muzikos ir teatro akademija"></option><option value="Vilniaus kolegija"></option></datalist>
-    <label class="field"><span class="label"><span data-en="Study field">Studijų kryptis</span></span><input name="studijos" enterkeyhint="done" maxlength="120" required></label>
-    <fieldset><legend data-en="When can you work between 11:00 and 15:00?">Kada galite dirbti nuo 11 iki 15 val.?</legend><div class="choices"><label><input type="checkbox" name="laikas" value="darbo dienomis"><span data-en="Weekdays">Darbo dienomis</span></label><label><input type="checkbox" name="laikas" value="savaitgaliais"><span data-en="Weekends">Savaitgaliais</span></label></div></fieldset>
-    <button class="btn" data-en="Register">Registruotis</button>
-    <p class="error" role="alert" hidden data-en="We could not send this. Check your connection and try again, or call +370 683 74629.">Nepavyko išsiųsti. Patikrinkite interneto ryšį ir bandykite dar kartą arba paskambinkite +370 683 74629.</p>
-    <button type="button" class="back" data-back data-en="Back">Atgal</button>
-  </div>
-  <p class="small"><span data-en="You must be 18 or older to register.">Registruotis gali asmenys nuo 18 metų.</span> <a href="salygos.html" data-en="Terms">Sąlygos</a> <span data-en="and">ir</span> <a href="privatumas.html" data-en="privacy">privatumas</a>.</p>
-</form>
-<div id="done" tabindex="-1" hidden>
-  <h2 data-en="Thank you, you are registered.">Ačiū, užregistravome.</h2>
-  <p><span data-en="We will write to">Parašysime adresu</span> <strong id="sent-to"></strong><span data-en=" when we can take you on.">, kai galėsime jus priimti.</span></p>
-  <p><span data-en="Questions? Call">Turite klausimų? Skambinkite</span> <a href="tel:+37068374629">+370 683 74629</a>.</p>
-</div>
-<noscript><p>Registracijai reikia „JavaScript“. Paskambinkite <a href="tel:+37068374629">+370 683 74629</a>.</p></noscript>
+    <h1 data-en="Your flat, ready for the next guest">Jūsų butas paruoštas kitam svečiui</h1>
+    <p class="lead" data-en="Students clean short-term rental flats in Vilnius between guests. You get photos before the next guest arrives.">Studentai tvarko trumpalaikės nuomos butus Vilniuje tarp svečių. Nuotraukas gaunate dar prieš kitam svečiui atvykstant.</p>
+    <div class="actions">
+      <a class="btn" href="nuomotojams.html" data-en="Register a flat">Registruoti butą</a>
+      <a class="btn second" href="studentams.html" data-en="Work as a student">Noriu dirbti</a>
+    </div>
+    <p class="small" data-en="The first clean is free for landlords.">Nuomotojams pirmas valymas nemokamas.</p>
   </div></div>
+  <picture><source media="(max-width: 820px)" srcset="img/bedroom-small.webp" width="1000" height="743"><img src="img/bedroom.webp" width="1800" height="1337" alt="Miegamasis su tvarkingai paklota lova" data-alt-en="Bedroom with a neatly made bed" fetchpriority="high"></picture>
 </section>
 
-<section class="info">
-  <div>
-    <h2 data-en="For landlords">Nuomotojams</h2>
-    <p data-en="When your guests leave, a student cleans the flat and sends photos. You see them before the next guests arrive.">Svečiams išvykus, studentas sutvarko butą ir atsiunčia nuotraukas. Jas pamatote, kol dar neatvyko kiti svečiai.</p>
-    <p data-en="What we clean:">Ką sutvarkome:</p>
-    <ul><li data-en="kitchen and dishes">virtuvę ir indus</li><li data-en="bathroom and toilet">vonią ir tualetą</li><li data-en="floors and surfaces">grindis ir paviršius</li><li data-en="beds: we change linen and towels using your own sets">lovas: pakeičiame patalynę ir rankšluosčius jūsų komplektais</li><li data-en="rubbish: we take it out">šiukšles: jas išnešame</li></ul>
-    <p data-en="If we find damage, we photograph it and tell you straight away. If a student cannot come, we clean the flat ourselves.">Radę žalą, iš karto nufotografuojame ir pranešame. Jei studentas negali atvykti, butą sutvarkome patys.</p>
-    <p data-en="The first clean is free. After that, we agree the price in advance.">Pirmas valymas nemokamas. Vėliau dėl kainos susitariame iš anksto.</p>
-  </div>
-  <div>
-    <h2 data-en="For students">Studentams</h2>
-    <p data-en="You choose which flats to clean. You see the address, time and pay before you accept, and you can refuse any job.">Patys renkatės, kuriuos butus tvarkyti. Adresą, laiką ir atlygį matote prieš sutikdami, o atsisakyti galite bet kurio darbo.</p>
-    <p data-en="Work is usually between 11:00 and 15:00, after one guest leaves and before the next arrives.">Darbas dažniausiai vyksta nuo 11 iki 15 val., kai vieni svečiai jau išvykę, o kiti dar neatvykę.</p>
-    <p data-en="We meet before your first job. Bring your ID and a certificate of studies. We do not make copies.">Prieš pirmą darbą susitinkame. Atsineškite asmens dokumentą ir pažymą apie studijas. Kopijų nedarome.</p>
-  </div>
-  <img src="img/flat.webp" width="1600" height="1067" loading="lazy" alt="Šviesi svetainė">
+<section class="how">
+  <h2 data-en="Between check-out and check-in">Nuo išvykimo iki atvykimo</h2>
+  <ol>
+    <li><h3 data-en="Your guests leave">Svečiai išvyksta</h3><p data-en="We agree the time, the keys and what to clean in advance.">Laiką, raktų perdavimą ir darbus suderiname iš anksto.</p></li>
+    <li><h3 data-en="A student cleans the flat">Studentas sutvarko butą</h3><p data-en="Kitchen, bathroom, floors, beds and rubbish. We check every student’s ID and studies before their first job.">Virtuvę, vonią, grindis, lovas ir šiukšles. Kiekvieno studento tapatybę ir studijas patikriname prieš pirmą darbą.</p></li>
+    <li><h3 data-en="You see the photos">Matote nuotraukas</h3><p data-en="If we find damage, we photograph it and tell you straight away.">Radę žalą, ją nufotografuojame ir iš karto pranešame.</p></li>
+  </ol>
+</section>
+
+<section class="paths">
+  <a href="nuomotojams.html"><img src="img/bathroom.webp" width="1200" height="784" loading="lazy" alt="Vonios kambarys su švariais rankšluosčiais" data-alt-en="Bathroom with clean towels"><h2 data-en="For landlords">Nuomotojams</h2><p data-en="What we clean, how it works and registration.">Ką tvarkome, kaip dirbame ir registracija.</p></a>
+  <a href="studentams.html"><img src="img/kitchen.webp" width="1200" height="770" loading="lazy" alt="Švari virtuvė" data-alt-en="Clean kitchen"><h2 data-en="For students">Studentams</h2><p data-en="Daytime work you choose yourself, and registration.">Darbas dieną, kurį renkatės patys, ir registracija.</p></a>
 </section>
 </main>
+<!-- Not shown. The server sends an entry here after each registration, so that Netlify emails the founders. -->
+<form name="pranesimas" data-netlify="true" hidden><input name="kas"><input name="kur"></form>
 <footer>
   <address>UAB Nausra<br><span data-en="Company code">Įmonės kodas</span> 307463502<br>Chemijos g. 27C-62, 51332 Kaunas</address>
   <p><a href="tel:+37068374629">+370 683 74629</a><span data-email hidden><br><a></a></span></p>
-  <nav><a href="apie.html" data-en="About us">Apie mus</a><a href="salygos.html" data-en="Terms">Sąlygos</a><a href="privatumas.html" data-en="Privacy">Privatumas</a></nav>
+  <nav><a href="nuomotojams.html" data-en="For landlords">Nuomotojams</a><a href="studentams.html" data-en="For students">Studentams</a><a href="apie.html" data-en="About us">Apie mus</a><a href="salygos.html" data-en="Terms">Sąlygos</a><a href="privatumas.html" data-en="Privacy">Privatumas</a></nav>
 </footer>
 <script src="site.js"></script>
 </body>
