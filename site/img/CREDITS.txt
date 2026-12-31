@@ -1,0 +1,8 @@
+Photos by EYA (https://www.flickr.com/photos/eyahomes/), licence CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+Changes: resized, compressed as WebP and cropped by the page layout. Keep this credit and the one on the About page while the photos are used.
+
+bedroom.webp, bedroom-small.webp: "Crawford Model Owner's Suite", https://www.flickr.com/photos/eyahomes/18929372065/
+bathroom.webp: "Crawford Model Owner's Bath", https://www.flickr.com/photos/eyahomes/18903109366/
+kitchen.webp: "Crawford Chef's Kitchen", https://www.flickr.com/photos/eyahomes/18924075562/
+
+Team photos: add emilis.jpg and gabrielius.jpg to this folder (portrait format). They appear on the About page by themselves.
